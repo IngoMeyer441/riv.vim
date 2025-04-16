@@ -164,8 +164,12 @@ fun! riv#action#ins_tab() "{{{
     let [row,col] = getpos('.')[1:2]
     let line = getline('.')
 
-    if pumvisible() && g:riv_i_tab_pum_next
-        return "\<C-N>"
+    if g:riv_i_tab_pum_next && ((exists('*coc#pum#visible') && coc#pum#visible()) || pumvisible())
+        if exists('*coc#pum#visible') && coc#pum#visible()
+            return coc#pum#next(1)
+        else
+            return "\<C-N>"
+        endif
     elseif s:is_in_table(line)
         " Format the table and find the cell.
         return "\<C-O>:call cursor(riv#table#nextcell())\<CR>"
@@ -193,8 +197,12 @@ fun! riv#action#ins_stab() "{{{
     let [row,col] = getpos('.')[1:2]
     let line = getline('.')
 
-    if pumvisible() && g:riv_i_tab_pum_next
-        return "\<C-P>"
+    if g:riv_i_tab_pum_next && ((exists('*coc#pum#visible') && coc#pum#visible()) || pumvisible())
+        if exists('*coc#pum#visible') && coc#pum#visible()
+            return coc#pum#prev(1)
+        else
+            return "\<C-P>"
+        endif
     elseif s:is_in_table(line)
         " Format the table and find the cell.
         return "\<C-O>:call cursor(riv#table#prevcell())\<CR>"
